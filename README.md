@@ -1,5 +1,10 @@
 # Jamile AI RAG
-
+![Python](https://img.shields.io/badge/Python-3.12-blue)
+![FastAPI](https://img.shields.io/badge/FastAPI-API-009688)
+![ChromaDB](https://img.shields.io/badge/Vector_DB-ChromaDB-orange)
+![RAG](https://img.shields.io/badge/AI-RAG-purple)
+![Tests](https://img.shields.io/badge/Tests-7%20Passed-success)
+![Status](https://img.shields.io/badge/Status-In%20Development-yellow)
 A Persian Retrieval-Augmented Generation (RAG) system designed for an intelligent website consultant.
 
 ## Overview
