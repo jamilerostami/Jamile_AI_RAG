@@ -1,3 +1,4 @@
+
 # Jamile AI RAG
 
 A Persian Retrieval-Augmented Generation (RAG) system designed for an intelligent website consultant.
@@ -5,7 +6,6 @@ A Persian Retrieval-Augmented Generation (RAG) system designed for an intelligen
 ## Overview
 
 Jamile AI RAG is a Persian-language question-answering system that retrieves relevant information from a knowledge base and generates context-grounded responses.
-
 
 ## Architecture
 
@@ -21,21 +21,21 @@ Jamile AI RAG is a Persian-language question-answering system that retrieves rel
 
 ```mermaid
 flowchart TD
-    A["User Question"] --> B["FastAPI /chat"]
+    A["User Question"] --> B["FastAPI API"]
     B --> C["RAG Agent"]
-    C --> D["Generate Query Embedding<br/>OpenRouter"]
-    D --> E["Retrieve Documents<br/>ChromaDB"]
-    E --> F["Build Retrieved Context"]
-    E --> G["Estimate Retrieval Confidence"]
+    C --> D["OpenRouter Embedding"]
+    D --> E["ChromaDB Retrieval"]
+    E --> F["Build Context"]
+    E --> G["Retrieval Confidence"]
     F --> H{"Context Available?"}
-    H -->|No| I["Fallback Answer<br/>needs_review = true"]
-    H -->|Yes| J["Generate Answer<br/>OpenRouter LLM"]
-    J --> K["Validate Answer Against Context"]
-    G --> L["Combine Confidence + Validation"]
-    K --> L
-    L --> M["Set needs_review"]
-    I --> N["Return Response"]
-    M --> N
+    H -->|No| I["Fallback Response"]
+    H -->|Yes| J["OpenRouter LLM"]
+    J --> K["Generate Answer"]
+    K --> L["Validate Answer"]
+    G --> M["Review Decision"]
+    L --> M
+    M --> N["Final Response"]
+    I --> N
 ```
 
 ## Technologies
@@ -63,25 +63,35 @@ flowchart TD
 
 Install dependencies:
 
-    pip install -r requirements.txt
+```bash
+pip install -r requirements.txt
+```
 
-Configure your API key in a local .env file:
+Configure your API key in a local `.env` file:
 
-    OPENROUTER_API_KEY=your_api_key_here
+```env
+OPENROUTER_API_KEY=your_api_key_here
+```
 
 Never publish your actual API key.
 
 ## Running the API
 
-    uvicorn src.api:app --reload
+```bash
+uvicorn src.api:app --reload
+```
 
 API documentation:
 
-    http://127.0.0.1:8000/docs
+```text
+http://127.0.0.1:8000/docs
+```
 
 ## Running Tests
 
-    python -m pytest tests -v
+```bash
+python -m pytest tests -v
+```
 
 ## Current Status
 
