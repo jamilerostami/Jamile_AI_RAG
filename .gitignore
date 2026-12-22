@@ -1,0 +1,42 @@
+# API keys and environment
+.env
+.env.*
+!.env.example
+برای بعدا سایتم.txt
+
+# Vector database
+chroma_db/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Logs
+*.log
+
+# Project archives
+project_review.zip
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Temporary files
+.ipynb_checkpoints/
+.pytest_cache/
+
+# Original notebooks
+01_embeddings.ipynb
+notebooks/01_embeddings.ipynb
+
+# Private and experimental data
+data/
