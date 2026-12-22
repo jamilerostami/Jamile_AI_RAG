@@ -7,36 +7,47 @@ A Persian Retrieval-Augmented Generation (RAG) system designed for an intelligen
 
 Jamile AI RAG is a Persian-language question-answering system that retrieves relevant information from a knowledge base and generates context-grounded responses.
 
+
 ## Architecture
 
-1. User submits a question.
-2. The question is converted into an embedding.
+The system follows a modular RAG architecture:
+
+1. The user submits a question through the FastAPI endpoint.
+2. The RAG agent generates a query embedding using OpenRouter.
 3. ChromaDB retrieves relevant documents.
 4. Retrieved documents are assembled into context.
-5. An LLM generates an answer.
-6. A validation module checks the generated answer.
-7. The agent returns the answer and review indicators.
+5. Retrieval confidence is estimated independently.
+6. If no context is available, the agent returns a fallback response and flags the result for review.
+7. Otherwise, the LLM generates an answer based on the retrieved context.
+8. The validator checks the generated answer against the retrieved context.
+9. The agent combines retrieval confidence and validation results to determine whether human review is needed.
 
 ### System Architecture
 
 ```mermaid
 flowchart TD
-    A["User Question"] --> B["FastAPI API"]
+    A["User Question"] --> B["FastAPI /chat"]
     B --> C["RAG Agent"]
-    C --> D["OpenRouter Embedding"]
+    C --> D["Generate Query Embedding"]
     D --> E["ChromaDB Retrieval"]
     E --> F["Build Context"]
     E --> G["Retrieval Confidence"]
+
     F --> H{"Context Available?"}
+
     H -->|No| I["Fallback Response"]
-    H -->|Yes| J["OpenRouter LLM"]
-    J --> K["Generate Answer"]
-    K --> L["Validate Answer"]
+    I --> J["needs_review = true"]
+
+    H -->|Yes| K["LLM Answer Generation"]
+    K --> L["Answer Validation"]
+
     G --> M["Review Decision"]
     L --> M
+
     M --> N["Final Response"]
-    I --> N
+    J --> N
 ```
+
 
 ## Technologies
 
